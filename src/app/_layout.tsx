@@ -22,9 +22,22 @@ export default function RootLayout() {
             ),
           }}
         />
-        <Tabs.Screen name="budgets" options={{ title: 'Budgets' }} />
+        <Tabs.Screen
+          name="budgets"
+          options={{
+            title: 'Budgets',
+            tabBarIcon: ({ color, size }) => (
+              <SymbolView
+                name={{ ios: 'wallet.pass.fill', android: 'account_balance_wallet', web: 'account_balance_wallet' }}
+                tintColor={color}
+                size={size}
+              />
+            ),
+          }}
+        />
         <Tabs.Screen name="reports" options={{ title: 'Reports' }} />
       </Tabs>
     </SQLiteProvider>
   );
 }
+
